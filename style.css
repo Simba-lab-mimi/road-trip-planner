@@ -1,0 +1,1527 @@
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    background-color: #0f0f0f;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Background Slideshow Container */
+.hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Individual Slideshow Images */
+.hero__slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    /* Opacity transitions create smooth fade effect between images */
+}
+
+/* Active slide is visible */
+.hero__slide--active {
+    opacity: 1;
+}
+
+/* Dark Overlay for Cinematic Effect and Text Readability */
+.hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 15, 15, 0.5);
+    /* Creates dramatic dark atmosphere while allowing background to show through */
+    z-index: 2;
+}
+
+/* Hero Content Container */
+.hero__content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    max-width: 800px;
+    padding: 40px 20px;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+/* Headline */
+.hero__headline {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    letter-spacing: -2px;
+    color: #ffffff;
+    /* Text shadow effect for depth and cinematic feel */
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    animation: slideDown 0.8s ease-out;
+}
+
+/* Subtitle */
+.hero__subtitle {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #ffffff;
+    margin-bottom: 50px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    animation: fadeIn 1s ease-out 0.3s both;
+}
+
+/* CTA Button */
+.hero__button {
+    display: inline-block;
+    padding: 16px 48px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    
+    /* Warm sunset accent color */
+    background: linear-gradient(135deg, #ff6b35, #ffa500);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    
+    /* Cinematic shadow */
+    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+    
+    transition: all 0.3s ease;
+    animation: fadeIn 1s ease-out 0.6s both;
+}
+
+.hero__button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(255, 107, 53, 0.6);
+    background: linear-gradient(135deg, #ffa500, #ff6b35);
+}
+
+.hero__button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+    .hero__headline {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+    }
+
+    .hero__subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+    }
+
+    .hero__button {
+        padding: 14px 40px;
+        font-size: 1rem;
+    }
+
+    .hero__content {
+        padding: 30px 20px;
+    }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+    .hero__headline {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        letter-spacing: -1px;
+    }
+
+    .hero__subtitle {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 30px;
+    }
+
+    .hero__button {
+        padding: 12px 32px;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+    }
+
+    .hero__content {
+        padding: 20px 16px;
+    }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .hero__headline {
+        font-size: 2rem;
+    }
+
+    .hero__subtitle {
+        font-size: 0.95rem;
+    }
+
+    .hero__button {
+        padding: 11px 28px;
+    }
+}
+/* ========================================
+   PLANNER BANNER SECTION
+   ======================================== */
+
+.planner-banner {
+    width: 100%;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+    position: relative;
+}
+
+.planner-banner__content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Premium Navigation Button - "Return to the Road" */
+/* Inspired by luxury travel platforms: National Geographic, Patagonia, Roadtrippers */
+.nav-button {
+    /* Position in top-left corner */
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 100;
+    
+    /* Button styling */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    white-space: nowrap;
+    
+    /* Premium orange-to-amber gradient */
+    background: linear-gradient(135deg, #ff6b35 0%, #ffa500 100%);
+    color: #ffffff;
+    
+    /* Modern rounded corners (button-like, not pill-shaped) */
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    
+    /* Subtle shadow for depth */
+    box-shadow: 
+        0 8px 24px rgba(255, 107, 53, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    
+    /* Smooth transitions for interactive effects */
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* Ensure text doesn't get selected on rapid clicks */
+    user-select: none;
+    -webkit-user-select: none;
+    
+    /* Remove default link styling */
+    font-family: inherit;
+}
+
+/* Hover State - Premium Cinematic Effect */
+.nav-button:hover {
+    /* Lift effect combined with subtle scale */
+    transform: translateY(-6px) scale(1.05);
+    
+    /* Intensified glow on hover for premium feel */
+    box-shadow: 
+        0 16px 40px rgba(255, 107, 53, 0.45),
+        0 4px 10px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    
+    /* Slightly brighter gradient on hover */
+    background: linear-gradient(135deg, #ffa500 0%, #ffb84d 100%);
+}
+
+/* Active/Press State */
+.nav-button:active {
+    /* Subtle press effect */
+    transform: translateY(-3px) scale(0.98);
+    
+    /* Reduced glow on press */
+    box-shadow: 
+        0 6px 16px rgba(255, 107, 53, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Focus state for accessibility (keyboard navigation) */
+.nav-button:focus {
+    outline: 3px solid rgba(255, 107, 53, 0.6);
+    outline-offset: 3px;
+}
+
+/* Planner Banner Title */
+.planner-banner__title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+/* Planner Banner Subtitle */
+.planner-banner__subtitle {
+    font-size: 1.2rem;
+    color: #b0b0b0;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Planner Banner */
+@media (max-width: 768px) {
+    .planner-banner {
+        padding: 40px 20px;
+    }
+
+    .nav-button {
+        top: 20px;
+        left: 20px;
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .planner-banner__title {
+        font-size: 2.5rem;
+    }
+
+    .planner-banner__subtitle {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .planner-banner {
+        padding: 30px 16px;
+    }
+
+    .nav-button {
+        top: 16px;
+        left: 16px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .planner-banner__title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .planner-banner__subtitle {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-button {
+        top: 12px;
+        left: 12px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .planner-banner__title {
+        font-size: 1.75rem;
+    }
+
+    .planner-banner__subtitle {
+        font-size: 0.95rem;
+    }
+}
+
+/* ========================================
+   TRIP PLANNER SECTION
+   ======================================== */
+
+.trip-planner {
+    position: relative;
+    width: 100%;
+    padding: 80px 20px;
+    background-image: url('images/hero6.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+/* Dark overlay for readability using ::before pseudo-element */
+.trip-planner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.trip-planner__container {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Section Title */
+.trip-planner__title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+/* Section Subtitle */
+.trip-planner__subtitle {
+    font-size: 1.2rem;
+    color: #b0b0b0;
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+/* Form Container */
+.trip-planner__form {
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    border-radius: 12px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Form Group (wraps labels and inputs) */
+.trip-planner__form-group {
+    margin-bottom: 30px;
+}
+
+.trip-planner__form-group:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Labels */
+.trip-planner__label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Input Fields */
+.trip-planner__input,
+.trip-planner__select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.trip-planner__input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Focus states */
+.trip-planner__input:focus,
+.trip-planner__select:focus {
+    outline: none;
+    border-color: #ff6b35;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 12px rgba(255, 107, 53, 0.2);
+}
+
+/* Select Dropdown */
+.trip-planner__select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b35' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+/* Select options styling */
+.trip-planner__select option {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+/* Generate Route Button */
+.trip-planner__button {
+    width: 100%;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    
+    background: linear-gradient(135deg, #ff6b35, #ffa500);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    
+    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.trip-planner__button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(255, 107, 53, 0.5);
+    background: linear-gradient(135deg, #ffa500, #ff6b35);
+}
+
+.trip-planner__button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.3);
+}
+
+.trip-planner__button:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.trip-planner__button.btn-loading {
+    background: linear-gradient(135deg, #ffa500, #ffb84d);
+    box-shadow: 0 8px 24px rgba(255, 165, 0, 0.4);
+}
+
+/* Route Generation Message */
+.trip-planner__message {
+    margin-top: 30px;
+    min-height: 24px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Loading Container */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(255, 107, 53, 0.2);
+    border-top-color: #ff6b35;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading-text {
+    font-size: 1rem;
+    color: #ffa500;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.route-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+}
+
+/* Error Message Styling */
+.trip-planner__error {
+    text-align: center;
+    font-size: 1rem;
+    color: #ff6b35;
+    font-weight: 500;
+    padding: 16px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ========================================
+   RESULT CARD COMPONENT
+   ======================================== */
+
+.trip-planner__result-card {
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255, 107, 53, 0.3);
+    border-radius: 12px;
+    padding: 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Result Card Header */
+.result-card__header {
+    text-align: center;
+    padding: 40px 40px 24px;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 165, 0, 0.05));
+    border-bottom: 1px solid rgba(255, 107, 53, 0.15);
+}
+
+.result-card__title {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.7px;
+}
+
+.result-card__travel-style {
+    font-size: 1rem;
+    color: #ffa500;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Result Card Sections */
+.result-card__section {
+    padding: 32px 40px;
+    border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.result-card__section:nth-child(2) { animation-delay: 0.1s; }
+.result-card__section:nth-child(3) { animation-delay: 0.2s; }
+.result-card__section:nth-child(4) { animation-delay: 0.3s; }
+.result-card__section:nth-child(5) { animation-delay: 0.4s; }
+
+.result-card__section:last-child {
+    border-bottom: none;
+}
+
+.section__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(255, 107, 53, 0.3);
+}
+
+.section__description {
+    font-size: 0.9rem;
+    color: #b0b0b0;
+    margin: -8px 0 16px 0;
+    font-weight: 400;
+}
+
+/* Route Info (From → To) */
+.result-card__route-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px;
+    background: rgba(255, 107, 53, 0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.route-info__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.route-info__label {
+    font-size: 0.8rem;
+    color: #b0b0b0;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.route-info__value {
+    font-size: 1.4rem;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.route-info__arrow {
+    font-size: 1.8rem;
+    color: #ff6b35;
+    font-weight: 300;
+    animation: pulse-arrow 2s ease-in-out infinite;
+}
+
+/* Route Statistics */
+.result-card__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px;
+    background: rgba(255, 107, 53, 0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 107, 53, 0.15);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-item:hover {
+    background: rgba(255, 107, 53, 0.18);
+    border-color: rgba(255, 107, 53, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.15);
+}
+
+.stat-item__label {
+    font-size: 0.8rem;
+    color: #b0b0b0;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.stat-item__value {
+    font-size: 2rem;
+    color: #ffa500;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.stat-item__unit {
+    font-size: 1rem;
+    color: #b0b0b0;
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+/* Recommended Stops */
+.stops__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.stop-item {
+    padding: 14px 16px;
+    background: rgba(255, 107, 53, 0.1);
+    border-left: 4px solid #ff6b35;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stop-item:hover {
+    background: rgba(255, 107, 53, 0.22);
+    border-left-color: #ffa500;
+    transform: translateX(6px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+}
+
+.stop-item span {
+    flex: 1;
+}
+
+/* Result Card Footer */
+.result-card__footer {
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.08), rgba(255, 165, 0, 0.05));
+}
+
+.result-card__highlight {
+    font-size: 1.05rem;
+    color: #e0e0e0;
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: 0.4px;
+    margin: 0;
+}
+
+/* ========================================
+   DATA LAYER STYLING
+   ======================================== */
+
+/* Trip Classification Badge */
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.trip-classification {
+    display: inline-block;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.25), rgba(255, 165, 0, 0.15));
+    border: 1px solid rgba(255, 107, 53, 0.4);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffa500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Route Scores & Analytics */
+.scores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.score-label {
+    font-size: 0.85rem;
+    color: #b0b0b0;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.score-bar {
+    height: 8px;
+    background: rgba(255, 107, 53, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.score-bar__fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.score-value {
+    font-size: 0.95rem;
+    color: #ffa500;
+    font-weight: 700;
+    text-align: center;
+}
+
+.score-item--overall {
+    background: rgba(255, 107, 53, 0.12);
+    border: 1px solid rgba(255, 107, 53, 0.25);
+    border-radius: 8px;
+    padding: 12px;
+    justify-content: center;
+    gap: 4px;
+}
+
+.score-overall {
+    font-size: 2.2rem;
+    color: #ffa500;
+    font-weight: 900;
+    text-align: center;
+}
+
+.score-badge {
+    font-size: 0.8rem;
+    color: #b0b0b0;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Cost Breakdown */
+.cost-breakdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.cost-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+    background: rgba(255, 107, 53, 0.08);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 107, 53, 0.15);
+    gap: 6px;
+}
+
+.cost-label {
+    font-size: 0.8rem;
+    color: #b0b0b0;
+    font-weight: 500;
+}
+
+.cost-value {
+    font-size: 1.2rem;
+    color: #a0d995;
+    font-weight: 700;
+}
+
+.cost-item--total {
+    background: linear-gradient(135deg, rgba(160, 217, 149, 0.15), rgba(82, 210, 115, 0.08));
+    border-color: rgba(160, 217, 149, 0.3);
+    grid-column: span 2;
+}
+
+.cost-value-total {
+    font-size: 1.6rem;
+    color: #52d273;
+    font-weight: 800;
+}
+
+.cost-per-day {
+    grid-column: span 4;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #ffa500;
+    font-weight: 500;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 107, 53, 0.15);
+    margin-top: 4px;
+}
+
+/* Categorized Stops */
+.stops-category {
+    margin-bottom: 16px;
+}
+
+.stops-category__title {
+    font-size: 0.9rem;
+    color: #b0b0b0;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.stops-list-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stop-tag {
+    display: inline-block;
+    padding: 8px 12px;
+    background: rgba(255, 107, 53, 0.1);
+    border: 1px solid rgba(255, 107, 53, 0.25);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #ffffff;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stop-tag:hover {
+    background: rgba(255, 107, 53, 0.2);
+    border-color: rgba(255, 107, 53, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+}
+
+.stop-tag--scenic {
+    background: rgba(82, 210, 115, 0.1);
+    border-color: rgba(82, 210, 115, 0.3);
+    color: #a0d995;
+}
+
+.stop-tag--scenic:hover {
+    background: rgba(82, 210, 115, 0.2);
+    border-color: rgba(82, 210, 115, 0.5);
+    box-shadow: 0 4px 12px rgba(82, 210, 115, 0.15);
+}
+
+.stop-tag--city {
+    background: rgba(74, 158, 255, 0.1);
+    border-color: rgba(74, 158, 255, 0.3);
+    color: #9dc4ff;
+}
+
+.stop-tag--city:hover {
+    background: rgba(74, 158, 255, 0.2);
+    border-color: rgba(74, 158, 255, 0.5);
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.15);
+}
+
+/* Active State Animation */
+.route-result-active {
+    animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Slide Up Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Spinner Animation */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Pulse Arrow Animation */
+@keyframes pulse-arrow {
+    0%, 100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scaleX(1.1);
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN - TRIP PLANNER
+   ======================================== */
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+    .trip-planner {
+        padding: 60px 20px;
+        background-attachment: scroll;
+    }
+
+    .trip-planner__title {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+    }
+
+    .trip-planner__subtitle {
+        font-size: 1.05rem;
+        margin-bottom: 40px;
+    }
+
+    .trip-planner__form {
+        padding: 30px;
+    }
+
+    .trip-planner__form-group {
+        margin-bottom: 24px;
+    }
+
+    /* Result Card Responsive */
+    .trip-planner__result-card {
+        padding: 0;
+    }
+
+    .result-card__header {
+        padding: 30px 30px 20px;
+    }
+
+    .result-card__title {
+        font-size: 1.75rem;
+    }
+
+    .result-card__section {
+        padding: 24px 30px;
+    }
+
+    .section__title {
+        font-size: 1rem;
+        margin-bottom: 14px;
+    }
+
+    .result-card__route-info {
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .route-info__arrow {
+        font-size: 1.5rem;
+    }
+
+    .result-card__stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+
+    .stat-item {
+        padding: 18px 12px;
+    }
+
+    .stat-item__value {
+        font-size: 1.6rem;
+    }
+
+    .stops__list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stop-item {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    /* Data Layer Responsive */
+    .header-top {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .trip-classification {
+        padding: 5px 12px;
+        font-size: 0.8rem;
+    }
+
+    .scores-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .score-item--overall {
+        grid-column: span 2;
+    }
+
+    .cost-breakdown {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .cost-item--total,
+    .cost-per-day {
+        grid-column: span 2;
+    }
+
+    .stops-list-compact {
+        gap: 6px;
+    }
+
+    .stop-tag {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+    .trip-planner {
+        padding: 40px 16px;
+    }
+
+    .trip-planner__title {
+        font-size: 2rem;
+    }
+
+    .trip-planner__subtitle {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    .trip-planner__form {
+        padding: 24px;
+    }
+
+    .trip-planner__input,
+    .trip-planner__select {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .trip-planner__button {
+        padding: 14px 28px;
+        font-size: 1rem;
+        margin-top: 16px;
+    }
+
+    .trip-planner__message {
+        font-size: 1rem;
+    }
+
+    /* Result Card Mobile */
+    .trip-planner__result-card {
+        padding: 0;
+    }
+
+    .result-card__header {
+        padding: 24px 24px 16px;
+    }
+
+    .result-card__title {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+    }
+
+    .result-card__travel-style {
+        font-size: 0.9rem;
+    }
+
+    .result-card__section {
+        padding: 20px 24px;
+    }
+
+    .section__title {
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+    }
+
+    .section__description {
+        font-size: 0.85rem;
+        margin: -4px 0 12px 0;
+    }
+
+    .result-card__route-info {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .route-info__arrow {
+        transform: rotate(90deg);
+        font-size: 1.5rem;
+    }
+
+    .result-card__stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-item {
+        padding: 14px 12px;
+    }
+
+    .stat-item__value {
+        font-size: 1.6rem;
+    }
+
+    .stops__list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stop-item {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+    }
+
+    .result-card__highlight {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* Data Layer Mobile */
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .trip-classification {
+        align-self: flex-start;
+    }
+
+    .scores-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .score-item--overall {
+        grid-column: span 2;
+    }
+
+    .cost-breakdown {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .cost-item--total,
+    .cost-per-day {
+        grid-column: span 2;
+    }
+
+    .stops-list-compact {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .stop-tag {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .trip-planner__title {
+        font-size: 1.75rem;
+    }
+
+    .trip-planner__form {
+        padding: 20px;
+    }
+
+    .trip-planner__input,
+    .trip-planner__select {
+        padding: 11px 12px;
+        font-size: 0.9rem;
+    }
+
+    .trip-planner__button {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+
+    /* Result Card Extra Small */
+    .trip-planner__result-card {
+        padding: 0;
+    }
+
+    .result-card__header {
+        padding: 20px 20px 14px;
+    }
+
+    .result-card__title {
+        font-size: 1.35rem;
+    }
+
+    .result-card__section {
+        padding: 16px 20px;
+    }
+
+    .section__title {
+        font-size: 0.9rem;
+    }
+
+    .result-card__route-info {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .route-info__value {
+        font-size: 1.2rem;
+    }
+
+    .result-card__stats {
+        gap: 10px;
+    }
+
+    .stat-item {
+        padding: 12px 10px;
+    }
+
+    .stat-item__label {
+        font-size: 0.75rem;
+    }
+
+    .stat-item__value {
+        font-size: 1.4rem;
+    }
+
+    .stops__list {
+        gap: 8px;
+    }
+
+    .stop-item {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+
+    /* Data Layer Extra Small */
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .trip-classification {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+
+    .scores-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .score-label,
+    .score-value {
+        font-size: 0.8rem;
+    }
+
+    .score-overall {
+        font-size: 2rem;
+    }
+
+    .cost-breakdown {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .cost-item {
+        padding: 10px 8px;
+    }
+
+    .cost-label {
+        font-size: 0.75rem;
+    }
+
+    .cost-value,
+    .cost-value-total {
+        font-size: 1rem;
+    }
+
+    .cost-per-day {
+        font-size: 0.8rem;
+    }
+
+    .stop-tag {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+    }
+}

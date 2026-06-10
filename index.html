@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Trip Planner - Plan Your Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Background Slideshow -->
+        <div class="hero__background">
+            <!-- Slideshow Images (fade transition between them) -->
+            <div class="hero__slide hero__slide--active" style="background-image: url('images/hero1.jpeg')"></div>
+            <div class="hero__slide" style="background-image: url('images/hero2.jpeg')"></div>
+            <div class="hero__slide" style="background-image: url('images/hero3.jpeg')"></div>
+            <div class="hero__slide" style="background-image: url('images/hero4.jpeg')"></div>
+            <div class="hero__slide" style="background-image: url('images/hero5.jpeg')"></div>
+        </div>
+
+        <!-- Dark Overlay for Text Readability -->
+        <div class="hero__overlay"></div>
+
+        <!-- Hero Content -->
+        <div class="hero__content">
+            <h1 class="hero__headline">The Road Is Calling</h1>
+            <p class="hero__subtitle">Plan unforgettable journeys, discover hidden destinations, and explore America's most breathtaking roads.</p>
+            <a href="planner.html" class="hero__button">Start Your Adventure</a>
+        </div>
+    </section>
+
+    <!-- Trip Planner Section -->
+    <section class="trip-planner">
+        <div class="trip-planner__container">
+            <h2 class="trip-planner__title">Plan Your Journey</h2>
+            <p class="trip-planner__subtitle">Start building your next unforgettable American road trip.</p>
+            
+            <form class="trip-planner__form" id="tripPlannerForm">
+                <!-- Start Location Input -->
+                <div class="trip-planner__form-group">
+                    <label for="startLocation" class="trip-planner__label">Start Location</label>
+                    <input 
+                        type="text" 
+                        id="startLocation" 
+                        class="trip-planner__input" 
+                        placeholder="e.g., New York, NY"
+                        required
+                    >
+                </div>
+
+                <!-- Destination Input -->
+                <div class="trip-planner__form-group">
+                    <label for="destination" class="trip-planner__label">Destination</label>
+                    <input 
+                        type="text" 
+                        id="destination" 
+                        class="trip-planner__input" 
+                        placeholder="e.g., Los Angeles, CA"
+                        required
+                    >
+                </div>
+
+                <!-- Travel Style Dropdown -->
+                <div class="trip-planner__form-group">
+                    <label for="travelStyle" class="trip-planner__label">Travel Style</label>
+                    <select id="travelStyle" class="trip-planner__select" required>
+                        <option value="">Select a travel style...</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="national-parks">National Parks</option>
+                        <option value="photography">Photography</option>
+                        <option value="family-trip">Family Trip</option>
+                        <option value="budget-friendly">Budget Friendly</option>
+                        <option value="luxury">Luxury Road Trip</option>
+                    </select>
+                </div>
+
+                <!-- Generate Route Button -->
+                <button type="button" class="trip-planner__button" id="generateRouteBtn">
+                    Generate Route
+                </button>
+            </form>
+
+            <!-- Route Generation Message -->
+            <div id="routeMessage" class="trip-planner__message"></div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
