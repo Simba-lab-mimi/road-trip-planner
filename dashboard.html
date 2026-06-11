@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Trip Intelligence Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="nav.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ========== DASHBOARD HEADER ========== -->
+    <header class="db-header">
+        <div class="db-header__inner">
+            <div class="db-nav-group">
+                <a href="index.html" class="nav-button db-nav-back">🏠 Home</a>
+                <a href="planner.html" class="nav-button db-nav-back">🏔 Return to the Road</a>
+            </div>
+            <div class="db-header__brand">
+                <span class="db-header__logo">◈</span>
+                <span class="db-header__title">Trip Intelligence</span>
+            </div>
+            <div class="db-header__meta">
+                <span class="db-header__status">
+                    <span class="db-status-dot"></span>
+                    Live Analysis
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO BANNER ========== -->
+    <section class="db-hero">
+        <div class="db-hero__bg" style="background-image: url('images/dashboard-bg.jpeg')"></div>
+        <div class="db-hero__overlay"></div>
+        <div class="db-hero__content">
+            <p class="db-hero__eyebrow">Road Trip Intelligence Platform</p>
+            <h1 class="db-hero__headline">Your Journey, <span class="db-hero__accent">Decoded.</span></h1>
+            <p class="db-hero__sub">Understand why your route was chosen — powered by your travel DNA.</p>
+        </div>
+    </section>
+
+    <!-- ========== MAIN DASHBOARD GRID ========== -->
+    <main class="db-main">
+        <div class="db-grid">
+
+            <!-- ===== LEFT COLUMN: USER TRAVEL PROFILE ===== -->
+            <aside class="db-col db-col--left">
+
+                <div class="db-section-label">
+                    <span class="db-section-label__dot"></span>
+                    User Travel Profile
+                </div>
+
+                <!-- Travel Style -->
+                <div class="db-card db-card--profile">
+                    <h3 class="db-card__title">Travel Style</h3>
+                    <div class="db-pill-group" id="travelStyleGroup">
+                        <button class="db-pill db-pill--active" data-value="scenic">Scenic</button>
+                        <button class="db-pill" data-value="fastest">Fastest</button>
+                        <button class="db-pill" data-value="adventure">Adventure</button>
+                        <button class="db-pill" data-value="luxury">Luxury</button>
+                    </div>
+                </div>
+
+                <!-- Budget Sensitivity -->
+                <div class="db-card db-card--profile">
+                    <h3 class="db-card__title">Budget Sensitivity</h3>
+                    <div class="db-pill-group" id="budgetGroup">
+                        <button class="db-pill" data-value="low">Low</button>
+                        <button class="db-pill db-pill--active" data-value="medium">Medium</button>
+                        <button class="db-pill" data-value="high">High</button>
+                    </div>
+                </div>
+
+                <!-- Nature vs City Slider -->
+                <div class="db-card db-card--profile">
+                    <h3 class="db-card__title">Nature vs City</h3>
+                    <div class="db-slider-wrap">
+                        <span class="db-slider-label">🌲</span>
+                        <input type="range" id="natureCitySlider" class="db-slider" min="0" max="100" value="70">
+                        <span class="db-slider-label">🏙</span>
+                    </div>
+                    <div class="db-slider-value-row">
+                        <span id="sliderValueText" class="db-slider-text">Mostly Nature</span>
+                        <span id="sliderValue" class="db-slider-num">70</span>
+                    </div>
+                </div>
+
+                <!-- Driving Tolerance -->
+                <div class="db-card db-card--profile">
+                    <h3 class="db-card__title">Daily Driving Tolerance</h3>
+                    <div class="db-pill-group" id="drivingGroup">
+                        <button class="db-pill" data-value="2">2 hrs/day</button>
+                        <button class="db-pill db-pill--active" data-value="5">5 hrs/day</button>
+                        <button class="db-pill" data-value="8">8 hrs/day</button>
+                    </div>
+                </div>
+
+                <!-- Interests -->
+                <div class="db-card db-card--profile">
+                    <h3 class="db-card__title">Interests</h3>
+                    <div class="db-tag-grid" id="interestsGroup">
+                        <button class="db-tag db-tag--active" data-value="hiking">🥾 Hiking</button>
+                        <button class="db-tag" data-value="food">🍽 Food</button>
+                        <button class="db-tag db-tag--active" data-value="photography">📷 Photography</button>
+                        <button class="db-tag" data-value="history">🏛 History</button>
+                        <button class="db-tag db-tag--active" data-value="parks">🌲 National Parks</button>
+                        <button class="db-tag" data-value="towns">🏘 Small Towns</button>
+                    </div>
+                </div>
+
+                <!-- Live Profile Summary Card -->
+                <div class="db-card db-card--summary" id="profileSummaryCard">
+                    <div class="db-summary-header">
+                        <span class="db-summary-icon">◈</span>
+                        <h3 class="db-summary-title">Your Traveler Profile</h3>
+                    </div>
+                    <div class="db-summary-row">
+                        <span class="db-summary-row__label">Traveler Type</span>
+                        <span class="db-summary-row__value" id="travelerType">Nature Explorer</span>
+                    </div>
+                    <div class="db-summary-row">
+                        <span class="db-summary-row__label">Preference Match</span>
+                        <div class="db-match-wrap">
+                            <div class="db-match-bar">
+                                <div class="db-match-bar__fill" id="matchBarFill" style="width: 87%"></div>
+                            </div>
+                            <span class="db-match-pct" id="matchPct">87%</span>
+                        </div>
+                    </div>
+                    <div class="db-summary-row">
+                        <span class="db-summary-row__label">Top Interests</span>
+                        <span class="db-summary-row__value" id="topInterests">Hiking, Photography, Parks</span>
+                    </div>
+                    <div class="db-summary-row">
+                        <span class="db-summary-row__label">Recommended Style</span>
+                        <span class="db-summary-row__value db-accent-text" id="recommendedStyle">Scenic Slow Drive</span>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- ===== RIGHT COLUMN: TRIP INTELLIGENCE ===== -->
+            <div class="db-col db-col--right">
+
+                <div class="db-section-label">
+                    <span class="db-section-label__dot"></span>
+                    Trip Intelligence
+                </div>
+
+                <!-- Section 2: Metric Cards -->
+                <div class="db-metrics-grid">
+                    <div class="db-metric-card" data-target="1847" data-suffix=" mi">
+                        <div class="db-metric-icon">🛣</div>
+                        <div class="db-metric-value"><span class="db-counter">0</span><span class="db-metric-unit"> mi</span></div>
+                        <div class="db-metric-label">Total Distance</div>
+                    </div>
+                    <div class="db-metric-card" data-target="28" data-suffix=" hrs">
+                        <div class="db-metric-icon">⏱</div>
+                        <div class="db-metric-value"><span class="db-counter">0</span><span class="db-metric-unit"> hrs</span></div>
+                        <div class="db-metric-label">Driving Time</div>
+                    </div>
+                    <div class="db-metric-card" data-target="6" data-suffix=" days">
+                        <div class="db-metric-icon">📅</div>
+                        <div class="db-metric-value"><span class="db-counter">0</span><span class="db-metric-unit"> days</span></div>
+                        <div class="db-metric-label">Trip Duration</div>
+                    </div>
+                    <div class="db-metric-card" data-target="1240" data-prefix="$">
+                        <div class="db-metric-icon">💰</div>
+                        <div class="db-metric-value"><span class="db-metric-unit db-metric-unit--pre">$</span><span class="db-counter">0</span></div>
+                        <div class="db-metric-label">Budget Estimate</div>
+                    </div>
+                </div>
+
+                <!-- Score Ring Cards -->
+                <div class="db-scores-grid">
+                    <div class="db-score-card">
+                        <svg viewBox="0 0 64 64" class="db-ring-svg">
+                            <circle class="db-ring-bg" cx="32" cy="32" r="26"/>
+                            <circle class="db-ring-fill db-ring--scenic" cx="32" cy="32" r="26" data-score="91"/>
+                        </svg>
+                        <span class="db-score-num" id="scoreScenic">91</span>
+                        <span class="db-score-label">Scenic</span>
+                    </div>
+                    <div class="db-score-card">
+                        <svg viewBox="0 0 64 64" class="db-ring-svg">
+                            <circle class="db-ring-bg" cx="32" cy="32" r="26"/>
+                            <circle class="db-ring-fill db-ring--efficiency" cx="32" cy="32" r="26" data-score="58"/>
+                        </svg>
+                        <span class="db-score-num" id="scoreEfficiency">58</span>
+                        <span class="db-score-label">Efficiency</span>
+                    </div>
+                    <div class="db-score-card">
+                        <svg viewBox="0 0 64 64" class="db-ring-svg">
+                            <circle class="db-ring-bg" cx="32" cy="32" r="26"/>
+                            <circle class="db-ring-fill db-ring--adventure" cx="32" cy="32" r="26" data-score="84"/>
+                        </svg>
+                        <span class="db-score-num" id="scoreAdventure">84</span>
+                        <span class="db-score-label">Adventure</span>
+                    </div>
+                    <div class="db-score-card">
+                        <svg viewBox="0 0 64 64" class="db-ring-svg">
+                            <circle class="db-ring-bg" cx="32" cy="32" r="26"/>
+                            <circle class="db-ring-fill db-ring--comfort" cx="32" cy="32" r="26" data-score="72"/>
+                        </svg>
+                        <span class="db-score-num" id="scoreComfort">72</span>
+                        <span class="db-score-label">Comfort</span>
+                    </div>
+                </div>
+
+                <!-- Section 3: Why This Route -->
+                <div class="db-card db-card--why" id="whyRouteCard">
+                    <div class="db-card-title-row">
+                        <span class="db-ai-badge">AI</span>
+                        <h3 class="db-card__title">Why This Route?</h3>
+                    </div>
+                    <p class="db-why-text" id="whyRouteText"></p>
+                    <div class="db-why-tags" id="whyTags"></div>
+                </div>
+
+                <!-- Section 4: Charts -->
+                <div class="db-charts-grid">
+                    <div class="db-card db-card--chart">
+                        <h3 class="db-card__title">Preference Radar</h3>
+                        <div class="db-chart-wrap">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="db-card db-card--chart">
+                        <h3 class="db-card__title">Route Attributes</h3>
+                        <div class="db-chart-wrap">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="db-card db-card--chart db-card--doughnut">
+                        <h3 class="db-card__title">Cost Breakdown</h3>
+                        <div class="db-chart-wrap db-chart-wrap--sm">
+                            <canvas id="doughnutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Trip Memory Center -->
+                <div class="db-section-label db-section-label--mt">
+                    <span class="db-section-label__dot"></span>
+                    Trip Memory Center
+                </div>
+
+                <div class="db-card db-card--memory">
+                    <div class="db-memory-top">
+                        <p class="db-memory-desc">Save your current route configuration to revisit anytime.</p>
+                        <button class="db-btn db-btn--save" id="saveTripBtn">＋ Save Current Trip</button>
+                    </div>
+                    <div class="db-saved-list" id="savedTripsList"></div>
+                </div>
+
+                <!-- Section 6: Route Visualization -->
+                <div class="db-section-label db-section-label--mt">
+                    <span class="db-section-label__dot"></span>
+                    Route Visualization
+                </div>
+
+                <div class="db-card db-card--mapblock">
+                    <div class="db-mapblock-header">
+                        <h3 class="db-card__title">Route Preview</h3>
+                        <span class="db-mapbox-badge">Mapbox Ready</span>
+                    </div>
+                    <div id="dashboard-map" class="db-map-shell">
+                        <div class="db-map-inner">
+                            <svg viewBox="0 0 600 180" class="db-route-svg" preserveAspectRatio="xMidYMid meet">
+                                <defs>
+                                    <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                                    <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1"/>
+                                        <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1"/>
+                                    </linearGradient>
+                                </defs>
+                                <path class="db-svg-landmass" d="M30,50 Q100,20 200,30 Q320,38 420,28 Q500,22 570,50 Q580,100 560,140 Q480,158 360,152 Q220,148 120,145 Q50,140 25,110 Z"/>
+                                <path id="previewRoute" class="db-svg-route" d="M75,68 C130,58 190,65 250,62 C320,58 380,52 450,62 C490,68 530,78 555,92" fill="none" filter="url(#glow)"/>
+                                <circle class="db-svg-dot db-svg-dot--start" cx="75" cy="68" r="7"/>
+                                <circle class="db-svg-dot db-svg-dot--stop" cx="200" cy="63" r="5"/>
+                                <circle class="db-svg-dot db-svg-dot--stop" cx="320" cy="57" r="5"/>
+                                <circle class="db-svg-dot db-svg-dot--stop" cx="420" cy="60" r="5"/>
+                                <circle class="db-svg-dot db-svg-dot--end" cx="555" cy="92" r="7"/>
+                                <text class="db-svg-label" x="50" y="88">Seattle</text>
+                                <text class="db-svg-label" x="176" y="80">Yellowstone</text>
+                                <text class="db-svg-label" x="302" y="74">Badlands</text>
+                                <text class="db-svg-label" x="398" y="78">Mt. Rushmore</text>
+                                <text class="db-svg-label" x="530" y="112">St. Louis</text>
+                            </svg>
+                            <div class="db-map-cta">
+                                <span class="db-map-cta-icon">🗺</span>
+                                <p class="db-map-cta-text">Interactive Mapbox map renders here</p>
+                                <p class="db-map-cta-sub">Connect Directions API for live routing</p>
+                                <a href="planner.html" class="db-btn db-btn--outline">Open Full Planner Map →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /right col -->
+        </div><!-- /db-grid -->
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="nav.js"></script>
+</body>
+</html>

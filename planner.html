@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plan Your Journey - Road Trip Planner</title>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
 </head>
 <body>
     <!-- Planner Banner Section -->
@@ -68,9 +70,37 @@
 
             <!-- Route Generation Message -->
             <div id="routeMessage" class="trip-planner__message"></div>
+
+            <!-- Map Section (shown after route generation) -->
+            <div id="mapSection" class="map-section">
+                <div class="map-section__header">
+                    <div class="map-section__title-row">
+                        <h3 class="map-section__title">Interactive Route Map</h3>
+                        <span class="map-section__badge">Live Preview</span>
+                    </div>
+                    <p class="map-section__subtitle">Your route with Stop Intelligence markers</p>
+                </div>
+                <div id="map" class="map-container"></div>
+                <div class="map-legend">
+                    <div class="map-legend__item">
+                        <span class="map-legend__dot map-legend__dot--start"></span>
+                        <span>Start</span>
+                    </div>
+                    <div class="map-legend__item">
+                        <span class="map-legend__dot map-legend__dot--end"></span>
+                        <span>Destination</span>
+                    </div>
+                    <div class="map-legend__item">
+                        <span class="map-legend__dot map-legend__dot--stop"></span>
+                        <span>Stop Intelligence</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
     <script src="script.js"></script>
+    <script src="nav.js"></script>
 </body>
 </html>

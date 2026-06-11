@@ -1,0 +1,255 @@
+/* ============================================================
+   GLOBAL SIDEBAR NAVIGATION — nav.css
+   Injected via nav.js into every page.
+   All classes prefixed snav- / snav__ to avoid collisions.
+   ============================================================ */
+
+/* ── Body offset on desktop ─────────────────────────────── */
+body.has-sidenav {
+    padding-left: 220px;
+}
+
+/* Fix background-attachment:fixed heroes when sidebar is present —
+   the sidebar shifts the content area left, so fixed-position
+   backgrounds would appear to start 220px into the image. */
+@media (min-width: 901px) {
+    body.has-sidenav .hero__slide,
+    body.has-sidenav .trip-planner,
+    body.has-sidenav .db-hero__bg {
+        background-attachment: scroll;
+    }
+}
+
+/* ── Sidebar shell ───────────────────────────────────────── */
+.snav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    background: rgba(8, 8, 8, 0.97);
+    border-right: 1px solid rgba(255, 107, 53, 0.10);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s ease;
+}
+
+/* ── Brand row ───────────────────────────────────────────── */
+.snav__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 26px 18px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.snav__brand-logo {
+    font-size: 1.35rem;
+    color: #ff6b35;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.snav__brand-name {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Nav list ────────────────────────────────────────────── */
+.snav__list {
+    list-style: none;
+    padding: 14px 10px;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.snav__list::-webkit-scrollbar { display: none; }
+
+.snav__item {
+    margin-bottom: 2px;
+}
+
+.snav__link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: 0.1px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    border: 1px solid transparent;
+    position: relative;
+}
+
+.snav__link:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #bbb;
+}
+
+.snav__link--active {
+    background: rgba(255, 107, 53, 0.10);
+    color: #ffffff;
+    border-color: rgba(255, 107, 53, 0.18);
+}
+
+.snav__link--active::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 55%;
+    min-height: 14px;
+    background: #ff6b35;
+    border-radius: 0 2px 2px 0;
+}
+
+.snav__icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    width: 22px;
+    text-align: center;
+    line-height: 1;
+}
+
+.snav__label {
+    white-space: nowrap;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.snav__foot {
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+}
+
+.snav__badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #2e2e2e;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Hamburger toggle (mobile only) ─────────────────────── */
+.snav-toggle {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 9001;
+    width: 40px;
+    height: 40px;
+    background: rgba(14, 14, 14, 0.94);
+    border: 1px solid rgba(255, 107, 53, 0.28);
+    border-radius: 9px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.snav-toggle:hover {
+    border-color: rgba(255, 107, 53, 0.6);
+    background: rgba(20, 20, 20, 0.96);
+}
+
+.snav-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #ff6b35;
+    border-radius: 1px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease;
+    transform-origin: center;
+    pointer-events: none;
+}
+
+/* X state */
+.snav-toggle--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.snav-toggle--open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.snav-toggle--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Dark overlay (mobile) ───────────────────────────────── */
+.snav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 8999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.snav-overlay--on {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+    body.has-sidenav {
+        padding-left: 0;
+    }
+
+    .snav {
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+
+    .snav--open {
+        transform: translateX(0);
+        box-shadow: 12px 0 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .snav-toggle {
+        display: flex;
+    }
+
+    .snav-overlay {
+        display: block;
+    }
+
+    /* Make room for the hamburger button on mobile */
+    .planner-banner .nav-button {
+        left: 64px;
+    }
+
+    .db-header__inner {
+        padding-left: 60px;
+    }
+}
+
+@media (max-width: 600px) {
+    .snav {
+        width: 200px;
+    }
+}
